@@ -19,6 +19,7 @@ from sql_rewrite_scorecard.tokens import (
     extract_clause_slices,
     find_matching_open_paren,
     find_matching_paren,
+    is_function_call,
     is_punct,
     is_subquery_tokens,
     is_word,
@@ -343,8 +344,7 @@ def _is_count_star(tokens: list[Token]) -> bool:
     unwrapped = unwrap_parens(tokens)
     return (
         len(unwrapped) == 4
-        and is_word(unwrapped, 0, "COUNT")
-        and is_punct(unwrapped, 1, "(")
+        and is_function_call(unwrapped, 0, "COUNT")
         and unwrapped[2][1] == "*"
         and is_punct(unwrapped, 3, ")")
     )

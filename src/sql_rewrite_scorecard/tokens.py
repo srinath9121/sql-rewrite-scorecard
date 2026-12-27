@@ -156,6 +156,14 @@ def is_punct(tokens: list[Token], idx: int, ch: str) -> bool:
     return idx < len(tokens) and tokens[idx] == ("PUNCT", ch)
 
 
+def is_function_call(tokens: list[Token], idx: int, name: str) -> bool:
+    """Recognize a quoted or unquoted function name followed by an opening parenthesis."""
+    if not 0 <= idx < len(tokens):
+        return False
+    kind, value = tokens[idx]
+    return kind in ("WORD", "IDENT") and value.upper() == name.upper() and is_punct(tokens, idx + 1, "(")
+
+
 def find_matching_paren(tokens: list[Token], open_idx: int) -> int:
     depth = 0
     for idx in range(open_idx, len(tokens)):
